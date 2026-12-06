@@ -1,29 +1,58 @@
-import React from 'react';
-import { Site, Cfg } from './common';
+const SERVICES = ['باطنة', 'أمراض الكلى', 'السكر', 'طب الأطفال', 'حديثي الولادة'];
 
-const cfg: Cfg = {
-  theme: { bg: '#fff5ef', ink: '#3b2a4a', ink2: '#7a6785', a: '#ff8a7a', a2: '#6c8cff', soft: '#ffe7dc', card: '#ffffff', line: '#3b2a4a1c', r: '28px', onA: '#3b1a1a' },
-  layout: 'split',
-  scene: { type: 'rings', count: 6, labels: ['باطنة', 'كلى', 'أطفال', 'حديثي الولادة', 'سكر'] },
-  name: 'د. ماجد فوزي ود. شهيرة لويز',
-  role: 'عيادة الباطنة والكلى وطب الأطفال',
-  kicker: 'عيادة واحدة، تخصصان',
-  intro: 'د. ماجد فوزي استشاري الأمراض الباطنة والكلى، ود. شهيرة لويز استشاري طب الأطفال وحديثي الولادة. مواعيد يومية ما عدا الجمعة.',
-  stats: [{ n: '٢', l: 'استشاريان' }, { n: '٦ أيام', l: 'كل أسبوع' }, { n: '٣', l: 'أرقام للحجز' }],
-  marquee: ['باطنة', 'أمراض الكلى', 'السكر', 'طب الأطفال', 'حديثي الولادة', 'مواعيد يومية ما عدا الجمعة'],
-  servicesTitle: 'الأطباء والتخصصات',
-  services: [
-    { t: 'د. ماجد فوزي', d: 'استشاري أمراض الباطنة، مستشفى أحمد ماهر التعليمي. الزمالة المصرية لأمراض الكلى. عضو المجموعة لمرضى السكر وعضو الجمعية المصرية لأمراض الكلى.', tag: 'INTERNAL MEDICINE & KIDNEY' },
-    { t: 'د. شهيرة لويز', d: 'استشاري طب الأطفال وحديثي الولادة. عضو الجمعية المصرية لطب الأطفال.', tag: 'PEDIATRICS & NEONATES' },
-  ],
-  places: [{ t: 'العنوان', a: 'غير منشور على الموقع القديم' }],
-  hoursNote: 'كل يوم ما عدا الجمعة. من ١٢ إلى ٤ الظهر، ومن ٦ إلى ١٢ مساءً.',
-  contacts: [
-    { l: 'موبايل', v: '0127 557 4553', href: 'tel:+201275574553' },
-    { l: 'أرضي', v: '02 2747 4381', href: 'tel:0227474381' },
-    { l: 'أرضي', v: '02 2747 5230', href: 'tel:0227475230' },
-  ],
-  cta: { l: 'احجز على واتساب', href: 'https://wa.me/201275574553?text=%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%AD%D8%AC%D8%B2%20%D9%85%D9%88%D8%B9%D8%AF' },
-  sourceLine: 'تصميم عرض غير رسمي. البيانات من الموقع القديم للعيادة.',
-};
-export function App() { return <Site c={cfg} />; }
+export function App() {
+  return (
+    <div className="d" dir="rtl">
+      <a className="d-skip" href="#doctors">تخطَّ إلى الأطباء</a>
+      <header className="d-top">
+        <div className="d-top-in">
+          <span className="d-name">د. ماجد فوزي <i>و</i> د. شهيرة لويز</span>
+          <span className="d-spec">عيادة الباطنة والكلى وطب الأطفال</span>
+        </div>
+      </header>
+      <section className="d-hero">
+        <div className="d-hero-in">
+          <p className="d-lab">عيادة واحدة · تخصصان</p>
+          <h1><span>الباطنة والكلى</span><span className="d-amp">و</span><span>طب الأطفال</span></h1>
+          <ul className="d-chips">{SERVICES.map((s) => <li key={s}>{s}</li>)}</ul>
+        </div>
+      </section>
+      <section className="d-hours">
+        <div className="d-hours-in">
+          <div><span className="d-lab">المواعيد</span><p>كل يوم ما عدا الجمعة</p></div>
+          <div className="d-hours-n"><span className="d-time">١٢ — ٤</span><span className="d-time-k">الظهر</span></div>
+          <div className="d-hours-n"><span className="d-time">٦ — ١٢</span><span className="d-time-k">مساءً</span></div>
+        </div>
+      </section>
+      <section className="d-doctors" id="doctors">
+        <article className="d-doc">
+          <span className="d-lab">استشاري</span>
+          <h2>د. ماجد فوزي</h2>
+          <p className="d-doc-role">استشاري الأمراض الباطنة، مستشفى أحمد ماهر التعليمي</p>
+          <p className="d-doc-body">الزمالة المصرية لأمراض الكلى. عضو المجموعة لمرضى السكر، وعضو الجمعية المصرية لأمراض الكلى.</p>
+        </article>
+        <article className="d-doc d-doc-alt">
+          <span className="d-lab">استشارية</span>
+          <h2>د. شهيرة لويز</h2>
+          <p className="d-doc-role">استشاري طب الأطفال وحديثي الولادة</p>
+          <p className="d-doc-body">عضو الجمعية المصرية لطب الأطفال.</p>
+        </article>
+      </section>
+      <section className="d-book">
+        <div className="d-book-in">
+          <div>
+            <span className="d-lab">الحجز</span>
+            <a className="d-big" href="tel:+201275574553" dir="ltr">0127 557 4553</a>
+          </div>
+          <div className="d-tels">
+            <a href="tel:0227474381" dir="ltr">02 2747 4381</a>
+            <a href="tel:0227475230" dir="ltr">02 2747 5230</a>
+          </div>
+          <a className="d-wa" href="https://wa.me/201275574553">احجز على واتساب</a>
+        </div>
+        <p className="d-note">العنوان غير منشور على الموقع القديم للعيادة.</p>
+      </section>
+      <footer className="d-foot"><p>تصميم عرض غير رسمي. البيانات من الموقع القديم للعيادة.</p></footer>
+    </div>
+  );
+}
