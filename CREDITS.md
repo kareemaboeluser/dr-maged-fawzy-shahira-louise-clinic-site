@@ -11,4 +11,4 @@ and the WhatsApp number. The address was not published and is printed as unpubli
 No photography is used on this page.
 
 ## 2026-12-06 — material ground on the wine fields
-- `assets/linen.jpg` (built as `assets/linen-UWCVNZOC.jpg`): crop of **Hessian 230** diffuse map, Rico Cilliers and colormass via Poly Haven — **CC0 1.0** (public domain dedication), https://commons.wikimedia.org/wiki/File:Hessian_230_diff_8k_(Rico_Cilliers_and_colormass_via_Poly_Haven).jpg — mirrored into a seamless tile, downscaled, used at 45% multiply under the type.
+- `assets/linen.jpg` (built as `assets/linen-UWCVNZOC.jpg`): crop of **Hessian 230** diffuse map, Rico Cilliers and colormass via Poly Haven — **CC0 1.0** (public domain dedication), https://commons.wikimedia.org/wiki/File:Hessian_230_diff_8k_(Rico_Cilliers_and_colormass_via_Poly_Haven).jpg — centre crop at native resolution, used `cover` (no repeat) at 45% multiply under the type.
